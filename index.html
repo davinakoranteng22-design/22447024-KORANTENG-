@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DellTech Store</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- LOADER -->
+
+
+<!-- BACKGROUND VIDEO -->
+<video autoplay muted loop id="bgVideo">
+<source src="videos/bg.mp4" type="video/mp4">
+</video>
+
+<!-- HEADER -->
+<header>
+
+<h1><a href="index.html" class="logo"><img src="images/dell.jpg" alt="Dell logo"></a></h1>
+
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="pricing.html">Pricing</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<!-- MAIN -->
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero">
+<h2>Next Generation Tech Store</h2>
+<p>High-performance laptops, desktops and enterprise solutions inspired by Dell Technologies.</p>
+
+<button onclick="window.location.href='products.html'">Shop Now</button>
+<button onclick="toggleMode()">Toggle Theme</button>
+</section>
+
+<!-- SEARCH -->
+<section>
+<label for="searchBox" class="visually-hidden">Search products</label>
+<input 
+type="text" 
+id="searchBox" 
+placeholder="Search products..."
+aria-label="Search products on DellTech Store">
+</section>
+
+<!-- PRODUCTS -->
+<section>
+<h2>Featured Products</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="images/laptop.jpg" alt="Dell laptop computer">
+<h3>Laptop</h3>
+<button onclick="addToCart('Laptop')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="images/desktop.jpg" alt="Dell desktop computer">
+<h3>Desktop</h3>
+<button onclick="addToCart('Desktop')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- SOCIAL -->
+<section>
+<h3>Latest Updates</h3>
+
+<iframe 
+src="https://www.iphoneincanada.ca/2026/04/13/dell-hp-shares-surge-amid-merger-rumours/"
+width="300" height="300"
+title="Dell Twitter Feed">
+</iframe>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 DellTech Store</p>
+
+<p>Follow us:</p>
+<a href="#">Facebook</a> |
+<a href="#">Twitter</a> |
+<a href="#">Instagram</a>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// SEARCH FILTER
+document.getElementById("searchBox").addEventListener("keyup", function() {
+let value = this.value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card => {
+card.style.display = card.innerText.toLowerCase().includes(value) ? "" : "none";
+});
+});
+
+// CART SYSTEM
+let cart = [];
+
+function addToCart(item) {
+cart.push(item);
+alert(item + " added to cart");
+console.log(cart);
+}
+
+// THEME TOGGLE
+function toggleMode() {
+document.body.classList.toggle("light-mode");
+}
+
+// LOADER FIX
+window.onload = function() {
+let loader = document.getElementById("loader");
+if (loader) loader.style.display = "none";
+};
+</script>
+
+</body>
+</html>
